@@ -1,0 +1,826 @@
+/* =========================================================
+   Лабораторна робота №2. Оформлення сайту за допомогою CSS
+   Автор: Іванійчук Максим Іванович, група 241б, варіант 19
+   Сайт: аптека «ФармаЛайф»
+   ========================================================= */
+
+
+/* ---------- 1. Загальні стилі сторінки ---------- */
+
+/* Селектор тегу: html та body */
+html, body {
+  height: 100%;                         /* height: <процент> */
+}
+
+body {
+  margin: 0;                            /* margin: <розмір> */
+  font-family: Arial, sans-serif;
+  color: #263238;                       /* color: <колір> */
+  background-color: #eef5ee;            /* background-color: <колір> */
+  line-height: 150%;                    /* line-height: <процент> */
+  direction: ltr;                       /* direction: ltr (текст зліва направо) */
+  unicode-bidi: normal;                 /* unicode-bidi: normal */
+}
+
+/* Селектор ідентифікатора: #wrapper - обгортка всієї сторінки */
+#wrapper {
+  min-width: 320px;                     /* min-width */
+  max-width: 1000px;                    /* max-width */
+  min-height: 100%;                     /* min-height: <процент> */
+  margin-left: auto;
+  margin-right: auto;
+  background-color: #ffffff;
+  border-left-style: double;            /* border-left-style: double */
+  border-left-width: 5px;               /* border-left-width: <розмір> */
+  border-right-style: double;
+  border-right-width: 4px;              /* border-right-width: <розмір> */
+  border-right-color: #2e7d32;          /* border-right-color: <колір> */
+  border-color: #2e7d32;                /* border-color: <колір> */
+}
+
+/* Заголовки */
+h1, h2, h3, h4 {
+  line-height: normal;                  /* line-height: normal */
+  color: #1b5e20;
+}
+
+
+/* ---------- 2. Шапка та меню ---------- */
+
+/* Селектор класу: .site-header */
+.site-header {
+  position: relative;                   /* position: relative (щоб працював clip у дитини) */
+  z-index: auto;                        /* z-index: auto */
+  height: 60px;                         /* height: <розмір> */
+  padding-top: 10px;                    /* padding-top: <розмір> */
+  background-color: #c8e6c9;
+  /* фонова картинка - смужка внизу шапки */
+  background-image: url("images/stripe.svg");   /* background-image: <uri> */
+  background-repeat: repeat-x;
+  background-position: bottom;          /* background-position: bottom */
+  background-attachment: scroll;        /* background-attachment: scroll */
+}
+
+/* Маленький логотип: показуємо тільки ліву частину (хрестик) */
+.logo-mini {
+  position: absolute;
+  top: 0;
+  left: 0;
+  clip: rect(0px, 100px, 100px, 0px);   /* clip: rect(top, right, bottom, left) */
+  width: 300px;
+  height: 100px;
+  transform: scale(0.6);
+  transform-origin: top left;
+}
+
+/* Меню - список посилань */
+.menu {
+  margin: 0;
+  padding-left: 0;                      /* padding-left: <розмір> */
+  text-align: center;
+}
+
+/* Контекстний селектор: усі li всередині .menu виводимо в рядок */
+.menu li {
+  display: inline;                      /* display: inline */
+  margin-right: 15px;                   /* margin-right: <розмір> */
+}
+
+/* Псевдоклас :first-child - перший пункт меню */
+.menu li:first-child {
+  margin-left: 60px;                    /* margin-left: <розмір> (місце для логотипу) */
+}
+
+/* Псевдоклас :last-child - останній пункт меню */
+.menu li:last-child {
+  margin-right: 0;
+}
+
+/* Посилання в меню */
+.menu a {
+  color: #1b5e20;
+  font-weight: bold;
+  text-decoration: none;
+  padding-bottom: 2px;                  /* padding-bottom: <розмір> */
+  border-bottom: 2px solid transparent;
+}
+
+/* Псевдоклас :hover - коли навели мишку */
+.menu a:hover {
+  border-bottom-color: #1b5e20;
+  outline: 1px dashed #66bb6a;          /* outline */
+}
+
+/* Шапка сторінки новин (тег header) */
+header {
+  position: static;                     /* position: static (звичайне положення) */
+}
+
+
+/* ---------- 3. Основний вміст ---------- */
+
+/* Селектор класу: .content */
+.content {
+  margin-left: 3%;                      /* margin-left: <процент> */
+  margin-right: 3%;                     /* margin-right: <процент> */
+  padding-top: 10px;
+}
+
+/* Картка (блок) з інформацією */
+.card {
+  margin: 2%;                           /* margin: <процент> */
+  padding-left: 15px;
+  padding-bottom: 10px;
+  overflow: visible;                    /* overflow: visible */
+  border-style: outset;                 /* border-style: outset */
+  border-width: thin;                   /* border-width: thin */
+  border-color: #a5d6a7;
+}
+
+/* Контекстний селектор (нащадок): усі p всередині .content */
+.content p {
+  margin-right: 10px;
+}
+
+/* Селектор сусідів: абзац, який іде одразу після h2 */
+h2 + p {
+  margin-top: 0;
+  color: #37474f;
+}
+
+/* Псевдоелемент ::before - хрестик перед кожним h2 */
+h2::before {
+  content: "✚ ";
+  color: #43a047;
+}
+
+/* Псевдоелемент ::first-line - перший рядок вступного абзацу */
+.intro::first-line {
+  font-weight: bold;
+  color: #1b5e20;
+}
+
+/* Селектор ідентифікатора: головний заголовок на сторінці автора */
+#main-title {
+  font-size: 24px;
+  border-top-style: dashed;             /* border-top-style: dashed */
+  border-top-color: #66bb6a;            /* border-top-color: <колір> */
+  padding-top: 10px;
+}
+
+/* Хобі: кожен блок показуємо як пункт списку (з крапкою) */
+.hobby {
+  display: list-item;                   /* display: list-item */
+  margin-left: 30px;
+}
+
+/* Застарілі значення display (є у варіанті, але сучасні браузери їх не знають).
+   Браузер ігнорує невідоме значення і бере попереднє - block. */
+.hobby-list {
+  display: block;
+  display: compact;                     /* display: compact (CSS2, застаріло) */
+}
+.site-footer {
+  display: block;
+  display: marker;                      /* display: marker (CSS2, застаріло) */
+}
+
+
+/* ---------- 4. Сторінка «Про аптеку» ---------- */
+
+/* Логотип ліворуч, текст обтікає його справа */
+.about-logo {
+  float: left;                          /* float: left */
+  vertical-align: baseline;             /* vertical-align: baseline */
+}
+
+/* Псевдоклас :first-of-type - перший абзац у блоці .about */
+.about p:first-of-type {
+  font-style: italic;
+}
+
+/* Таблиця товарів */
+.table-box {
+  clear: left;                          /* clear: left - таблиця нижче логотипу */
+  overflow: scroll;                     /* overflow: scroll - прокрутка */
+  max-width: 100%;
+}
+
+.goods {
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+/* Підпис таблиці */
+caption {
+  display: table-caption;               /* display: table-caption */
+  font-weight: bold;
+  padding-bottom: 5px;
+}
+
+/* Група колонок */
+colgroup {
+  display: table-column-group;          /* display: table-column-group */
+}
+.main-cols {
+  background-color: #f1f8e9;            /* перші 2 колонки з легким фоном */
+}
+
+th {
+  background-color: #2e7d32;
+  color: #ffffff;
+}
+
+td {
+  vertical-align: bottom;               /* vertical-align: bottom */
+}
+
+/* Ціна червоним */
+.price {
+  color: #c62828;
+  font-weight: bold;
+}
+
+/* Цитата директора */
+blockquote {
+  border-left-style: outset;            /* border-left-style: outset */
+  border-left-width: thin;              /* border-left-width: thin */
+  padding-left: 15px;
+  border-right-style: dashed;
+  border-right-width: thin;             /* border-right-width: thin */
+}
+
+/* Графік роботи */
+.schedule {
+  border-top-style: double;             /* border-top-style: double */
+  border-top-width: 4px;
+  padding-top: 8px;
+}
+
+/* Контакти */
+#contacts {
+  border-left-style: dashed;            /* border-left-style: dashed */
+  border-left-width: 3px;
+  padding-left: 10px;
+}
+
+
+/* ---------- 5. Форма замовлення ---------- */
+
+.order-form {
+  margin: 10px;
+}
+
+/* Рядок форми */
+.field {
+  min-height: 30px;                     /* min-height: <розмір> */
+  margin-bottom: 8px;
+}
+
+/* Підказка схована, але місце займає */
+.hint {
+  visibility: hidden;                   /* visibility: hidden */
+  color: #c62828;
+  font-size: 13px;
+}
+
+/* Коли навели мишку на рядок - підказка з'являється */
+.field:hover .hint {
+  visibility: visible;                  /* visibility: visible */
+}
+
+/* Селектор атрибута [attr] - усі поля, у яких є атрибут name */
+input[name] {
+  padding-left: 5px;
+  border-style: dashed;                 /* border-style: dashed */
+  border-width: 1px;
+  border-color: #81c784;
+}
+
+/* Селектор атрибута [attr=value] - тільки поле для e-mail */
+input[type="email"] {
+  background-color: #f1f8e9;
+}
+
+/* Псевдоклас :invalid - неправильно заповнене поле */
+input:invalid {
+  border-style: double;
+  border-color: #e53935;
+  background-color: #ffebee;
+}
+
+/* Псевдоклас :checked - вибраний чекбокс (+ селектор сусідів для label) */
+input:checked + label {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+/* Псевдоклас :disabled - вимкнене поле */
+input:disabled {
+  border-style: none;                   /* border-style: none */
+  background-color: #eeeeee;
+  color: #9e9e9e;
+}
+
+/* Кнопка */
+button {
+  padding-top: 5px;
+  padding-bottom: 5px;
+  color: #ffffff;
+  background-color: #2e7d32;
+  border-style: outset;
+  border-color: #1b5e20;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #43a047;
+}
+
+
+/* ---------- 6. Сторінка новин ---------- */
+
+/* Обгортка для двох колонок */
+.columns {
+  overflow: visible;
+}
+
+/* Колонка новин ліворуч */
+.news-list {
+  float: left;                          /* float: left */
+  width: 60%;
+}
+
+/* Окрема новина */
+.news {
+  min-height: 100px;                    /* min-height: <розмір> */
+  padding-left: 40px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+  background-color: #f0fff0;
+  /* маленький хрестик у лівому верхньому куті */
+  background-image: url("images/cross.svg");
+  background-repeat: no-repeat;
+  background-position: 10px 10px;       /* background-position: <розмір> <розмір> */
+  background-attachment: scroll;
+  border-top-style: outset;             /* border-top-style: outset */
+  border-top-width: 3px;
+  border-top-color: #81c784;
+}
+
+/* Остання новина без лінії зверху */
+.news:last-child {
+  border-top-style: none;               /* border-top-style: none */
+  border-left-style: none;              /* border-left-style: none */
+}
+
+/* Псевдоклас :first-of-type - перший абзац новини (дата) */
+.news p:first-of-type {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+/* Бічна панель */
+.side {
+  float: left;
+  width: 28%;
+  height: 230px;                        /* height: <розмір> */
+  overflow: scroll;                     /* overflow: scroll */
+  margin-top: 70px;
+  padding-left: 10px;
+  border-style: double;                 /* border-style: double */
+  border-width: 4px;                    /* border-width: <розмір> */
+  border-color: #43a047;
+  background-color: #f9fbe7;
+  background-image: url("images/cross.svg");
+  background-repeat: no-repeat;
+  background-position: left;            /* background-position: left */
+}
+
+/* Пункти бічної панелі як список */
+.side p {
+  display: list-item;
+  margin-left: 20px;
+}
+
+/* Знижка: !important сильніше за інлайн-стиль style="color: red" */
+#sale {
+  color: #ef6c00 !important;            /* !important */
+}
+
+/* Індекси */
+sup {
+  vertical-align: super;                /* vertical-align: super */
+}
+
+sub {
+  vertical-align: -20%;                 /* vertical-align: <процент> */
+}
+
+/* bdo - примусовий напрямок тексту */
+bdo {
+  unicode-bidi: bidi-override;          /* unicode-bidi: bidi-override */
+}
+
+/* Картинка-карта */
+.logo {
+  outline: 2px solid;                   /* outline */
+  outline-color: #2e7d32;               /* outline-color */
+  float: none;                          /* float: none */
+}
+
+/* Селектор атрибута [attr$=value] - посилання, які закінчуються на .html */
+a[href$=".html"] {
+  color: #1b5e20;
+}
+
+
+/* ---------- 7. Низ сторінки ---------- */
+
+footer, .site-footer {
+  clear: left;                          /* clear: left - нижче колонок */
+  position: static;
+  padding-bottom: 10px;
+}
+
+/* Усі інші блоки нічого не обтікають */
+.card {
+  clear: none;                          /* clear: none */
+}
+
+/* Підказка-курсор для всіх елементів з атрибутом title */
+[title] {
+  cursor: help;
+}
+
+
+/* =========================================================
+   ЛР3. Списки, меню та гіперпосилання
+   Властивості: list-style-type, list-style-image, list-style-position,
+   list-style, marker-offset, content, counter-reset, counter-increment
+   ========================================================= */
+
+/* Рядок, що біжить */
+marquee {
+  color: #e65100;
+  font-weight: bold;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.lists-intro {
+  font-style: italic;
+}
+
+/* ---------- 1. Каталог (ol type="A") ---------- */
+.catalog {
+  list-style-type: upper-alpha;         /* A, B, C ... (те саме, що type="A") */
+  list-style-position: outside;         /* маркер зовні тексту */
+}
+
+.category {
+  margin-bottom: 10px;
+}
+
+/* Другий рівень: марки товарів (квадрати) */
+.brands {
+  list-style: square inside;            /* скорочений запис list-style */
+  font-weight: normal;
+  color: #263238;
+}
+
+.product {
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+/* Третій рівень: поля товару (кола) */
+.fields {
+  list-style-type: circle;
+  font-weight: normal;
+  font-size: 14px;
+  color: #546e7a;
+}
+
+/* ---------- 2. Послуги: картинка замість маркера ---------- */
+.services {
+  list-style-image: url("images/marker.svg");   /* свій маркер - зелений хрестик */
+  list-style-position: inside;          /* маркер всередині рядка */
+  padding-left: 10px;
+}
+
+.services li {
+  padding-bottom: 4px;
+}
+
+/* ---------- 3. Кроки замовлення: лічильник CSS ---------- */
+.steps {
+  list-style: none;                     /* прибираємо стандартні номери */
+  counter-reset: step;                  /* створюємо лічильник step = 0 */
+  padding-left: 10px;
+}
+
+.steps li {
+  counter-increment: step;              /* +1 для кожного пункту */
+  margin-bottom: 6px;
+  marker-offset: 10px;                  /* застаріла властивість CSS2, браузери її ігнорують */
+}
+
+.steps li::before {
+  content: "Крок " counter(step) ": ";  /* виводимо текст + значення лічильника */
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+/* ---------- 4. Словник (dl) ---------- */
+.terms dt {
+  font-weight: bold;
+  color: #1b5e20;
+  margin-top: 8px;
+}
+
+.terms dt::before {
+  content: "✚ ";
+  color: #66bb6a;
+}
+
+.definition {
+  margin-left: 25px;
+  font-style: italic;
+}
+
+/* ---------- 5. Сторінка меню ---------- */
+
+/* Зміст сторінки - внутрішні посилання */
+.page-toc {
+  list-style-type: decimal;
+}
+
+/* Меню сторінок: menu виглядає як список, прибираємо маркери */
+.nav-list {
+  list-style-type: none;
+  padding-left: 0;
+  counter-reset: item;
+}
+
+.nav-list li {
+  counter-increment: item;
+  margin-bottom: 6px;
+}
+
+/* Номер пункту меню з лічильника: 1. 2. 3. */
+.nav-list li::before {
+  content: counter(item) ". ";
+  color: #43a047;
+  font-weight: bold;
+}
+
+.nav-list a {
+  display: inline-block;
+  min-width: 220px;
+  padding-left: 10px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  text-decoration: none;
+  color: #1b5e20;
+  background-color: #e8f5e9;
+  border-left-style: solid;
+  border-left-width: 4px;
+  border-left-color: #43a047;
+}
+
+.nav-list a:hover {
+  background-color: #c8e6c9;
+}
+
+/* Швидкі дії - кнопки */
+.commands {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.commands li {
+  display: inline;
+  margin-right: 10px;
+}
+
+.commands a {
+  color: #ffffff;
+  background-color: #2e7d32;
+  padding: 5px 12px;
+  text-decoration: none;
+  border-style: outset;
+  border-width: 2px;
+  border-color: #1b5e20;
+}
+
+.commands a:hover {
+  background-color: #43a047;
+}
+
+/* Посилання «Нагору» */
+.to-top {
+  text-align: right;
+}
+
+
+/* =========================================================
+   ЛР7. Динамічні елементи (JavaScript)
+   ========================================================= */
+
+/* Журнал подій у правому нижньому куті */
+#event-log {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  width: 320px;
+  max-height: 220px;
+  overflow: hidden;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 140%;
+  background-color: #263238;
+  color: #e8f5e9;
+  border-left: 4px solid #43a047;
+  z-index: 10;
+}
+
+#event-log p {
+  margin: 3px 0;
+}
+
+/* Кнопки */
+.js-card button,
+.content form button {
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+
+/* Блок для руху миші */
+.mouse-area {
+  padding: 15px;
+  margin-bottom: 10px;
+  background-color: #f1f8e9;
+  border: 2px dashed #81c784;
+  cursor: crosshair;
+}
+
+#mouse-coords, #scroll-info {
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+/* Блок з прокруткою */
+.scroll-box {
+  height: 90px;
+  overflow: scroll;
+  padding-left: 10px;
+  border: 1px solid #a5d6a7;
+  background-color: #ffffff;
+}
+
+/* Перетягування */
+.drag-items {
+  margin-bottom: 10px;
+}
+
+.drag-item {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-right: 8px;
+  color: #ffffff;
+  background-color: #2e7d32;
+  cursor: grab;
+}
+
+.drop-zone {
+  min-height: 60px;
+  padding: 10px;
+  border: 3px double #43a047;
+  background-color: #fafafa;
+}
+
+/* Галерея малюнків */
+.gallery img {
+  margin-right: 15px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.selected-image {
+  outline: 4px solid #ef6c00;
+}
+
+/* Посилання у формі (завдання 3) */
+.form-links {
+  list-style-type: square;
+}
+
+/* Текстові поля з результатом */
+.content textarea {
+  width: 95%;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  background-color: #fcfdfc;
+  border: 1px solid #81c784;
+}
+
+
+/* =========================================================
+   ЛР8. Растрова графіка (canvas)
+   ========================================================= */
+
+canvas {
+  display: block;
+  max-width: 100%;
+  border: 1px dashed #e53935;
+  background-color: #ffffff;
+  cursor: crosshair;
+}
+
+#canvas-info {
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+.canvas-buttons button {
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+
+.clickable-title {
+  cursor: pointer;
+  color: #1b5e20;
+}
+
+.clickable-title:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   ЛР9. Медіабібліотека (audio, video)
+   ========================================================= */
+
+#media-menu fieldset {
+  margin-bottom: 12px;
+  border: 2px solid #a5d6a7;
+}
+
+#media-menu legend {
+  font-weight: bold;
+  color: #1b5e20;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#media-menu input[type="button"] {
+  padding: 5px 12px;
+  margin-right: 6px;
+  color: #ffffff;
+  background-color: #2e7d32;
+  border-style: outset;
+  border-color: #1b5e20;
+  cursor: pointer;
+}
+
+#media-menu input[type="range"] {
+  vertical-align: middle;
+}
+
+figure {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+figcaption {
+  font-style: italic;
+  color: #546e7a;
+  margin-top: 6px;
+}
+
+audio {
+  width: 100%;
+  max-width: 640px;
+}
+
+video {
+  max-width: 100%;
+  background-color: #000000;
+}
+
+#checkVideoResult {
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+.embed-row figure {
+  display: inline-block;
+  vertical-align: top;
+  margin-right: 30px;
+}
+
+iframe {
+  border: 2px solid #81c784;
+}

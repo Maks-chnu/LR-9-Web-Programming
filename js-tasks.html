@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="Author" content="Іванійчук Максим Іванович">
+  <meta name="Description" content="Завдання з JavaScript: масив links форми та обробка масивів">
+  <meta name="Keywords" content="JavaScript, форма, масив, links, ФармаЛайф">
+  <meta http-equiv="Content-Script-Type" content="text/javascript">
+  <title>JavaScript-завдання «ФармаЛайф»</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <script src="script.js"></script>
+</head>
+<body>
+
+<!-- Рівень 1: обгортка всієї сторінки -->
+<div id="wrapper">
+
+  <!-- Рівень 2: шапка з меню -->
+  <div class="site-header">
+    <img src="images/logo.svg" alt="Хрестик аптеки" class="logo-mini" width="300" height="100">
+    <ul class="menu">
+      <li><a href="index.html">Про автора</a></li>
+      <li><a href="company.html">Про аптеку</a></li>
+      <li><a href="news.html">Новини</a></li>
+      <li><a href="lists.html">Асортимент</a></li>
+      <li><a href="menu.html">Меню</a></li>
+      <li><a href="js-tasks.html">JavaScript</a></li>
+      <li><a href="search.html">Пошук</a></li>
+      <li><a href="canvas.html">Графіка</a></li>
+      <li><a href="media.html">Медіа</a></li>
+    </ul>
+  </div>
+
+  <main id="js-main" class="content">
+
+    <h1 align="center" id="top">Завдання з JavaScript</h1>
+
+    <!-- ===== ЗАВДАННЯ 3 (варіант 3.8) ===== -->
+    <div class="card">
+      <h2>Завдання 3.8. Вміст масиву links форми</h2>
+
+      <!-- Форма з посиланнями. Сценарій читає всі посилання саме цієї форми -->
+      <form name="links-form" id="links-form" action="#">
+        <p>Корисні посилання аптеки:</p>
+        <ul class="form-links">
+          <li><a href="index.html">Про автора</a></li>
+          <li><a href="company.html#contacts">Контакти аптеки</a></li>
+          <li><a href="lists.html#catalog" target="_self">Каталог товарів</a></li>
+          <li><a href="news.html#news2">Знижки</a></li>
+          <li><a href="https://moz.gov.ua/" target="_blank">МОЗ України</a></li>
+        </ul>
+
+        <p>
+          <button type="button" onclick="runTask()">Run Task</button>
+        </p>
+
+        <p><label for="task-result">Результат:</label></p>
+        <textarea id="task-result" rows="14" cols="80" readonly></textarea>
+      </form>
+    </div>
+
+    <!-- ===== ЗАВДАННЯ 6 (варіант 6.4) ===== -->
+    <div class="card">
+      <h2>Завдання 6.4. Масив з від'ємних елементів</h2>
+      <p>Із одновимірного масиву А розміру N побудувати масив В із усіх від'ємних елементів.</p>
+
+      <form name="array-form" id="array-form" action="#">
+        <p>
+          <label>Розмір масиву N: <input type="number" id="array-size" value="10" min="1" max="100"></label>
+          <button type="button" onclick="fillRandom()">Заповнити випадково</button>
+        </p>
+
+        <p>
+          <label>Масив А (числа через кому):<br>
+            <input type="text" id="array-input" size="60" value="12, -5, 0, 7, -18, 3, -1, 25, -9, 4">
+          </label>
+        </p>
+
+        <p>
+          <button type="button" onclick="arrayTask()">Array Task</button>
+        </p>
+
+        <p><label for="array-result">Результат:</label></p>
+        <textarea id="array-result" rows="6" cols="80" readonly></textarea>
+      </form>
+    </div>
+
+    <p class="to-top"><a href="#top">↑ Нагору</a></p>
+
+  </main>
+
+  <hr>
+
+  <div class="site-footer">
+    <p style="text-align: center;">
+      <small>&copy; 2026 Аптека «ФармаЛайф». Автор сторінки: Іванійчук Максим.</small>
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>

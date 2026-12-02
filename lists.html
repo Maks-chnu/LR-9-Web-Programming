@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="Author" content="Іванійчук Максим Іванович">
+  <meta name="Description" content="Асортимент і послуги аптеки ФармаЛайф у вигляді списків">
+  <meta name="Keywords" content="аптека, ліки, списки, асортимент, ФармаЛайф">
+  <title>Асортимент аптеки «ФармаЛайф»</title>
+
+  <!-- link: id, class, sizes, media (варіант 19) -->
+  <link id="main-style" class="css-file" rel="stylesheet" href="style.css" media="screen">
+  <link id="site-icon" class="icon" rel="icon" href="images/favicon.svg" type="image/svg+xml" sizes="32x32" media="all">
+  <script src="script.js"></script>
+</head>
+<body>
+
+<!-- Рівень 1: обгортка всієї сторінки -->
+<div id="wrapper">
+
+  <!-- Рівень 2: шапка з меню -->
+  <div class="site-header">
+    <img src="images/logo.svg" alt="Хрестик аптеки" class="logo-mini" width="300" height="100">
+    <ul class="menu">
+      <li><a href="index.html">Про автора</a></li>
+      <li><a href="company.html">Про аптеку</a></li>
+      <li><a href="news.html">Новини</a></li>
+      <li><a href="lists.html">Асортимент</a></li>
+      <li><a href="menu.html">Меню</a></li>
+      <li><a href="js-tasks.html">JavaScript</a></li>
+      <li><a href="search.html">Пошук</a></li>
+      <li><a href="canvas.html">Графіка</a></li>
+      <li><a href="media.html">Медіа</a></li>
+    </ul>
+  </div>
+
+  <!-- Рядок, що біжить: id, scrollamount, width, bgcolor, lang (варіант 19) -->
+  <marquee id="sale-line" scrollamount="5" width="100%" bgcolor="#fff3e0" lang="uk">
+    Знижка 20% на Парацетамол до кінця місяця! Безкоштовна консультація фармацевта щодня з 08:00 до 21:00!
+  </marquee>
+
+  <!-- Основний вміст сторінки: main з id та class -->
+  <main id="main-content" class="content">
+
+    <h1 align="center" id="top">Асортимент і послуги аптеки</h1>
+
+    <p class="lists-intro">
+      На цій сторінці наведено каталог товарів, послуги аптеки, порядок замовлення
+      та короткий словник термінів. Швидко перейти до потрібного розділу можна
+      зі сторінки <a href="menu.html">«Меню»</a>.
+    </p>
+
+    <!-- ===== 1. Нумерований список (ol type="A") ===== -->
+    <div class="card" id="catalog">
+      <h2>Каталог товарів</h2>
+
+      <!-- ol: type="A", style, value, compact (варіант 19) -->
+      <ol type="A" style="font-weight: bold;" value="1" compact class="catalog">
+
+        <!-- li: compact, class, id, style (варіант 19) -->
+        <li compact class="category" id="cat-pain" style="color: #1b5e20;">
+          Знеболювальні та протизапальні
+          <!-- вкладений маркований список (квадрат) -->
+          <ul type="square" class="brands">
+            <li class="product">Парацетамол
+              <!-- третій рівень вкладеності (коло) -->
+              <ul type="circle" class="fields">
+                <li>Вид: знеболювальне</li>
+                <li>Виробник: Фарма-Київ</li>
+                <li>Термін придатності: до 12.2028</li>
+                <li>Постачальник: ТОВ «МедТранс»</li>
+                <li>Ціна: 35 грн</li>
+              </ul>
+            </li>
+            <li class="product">Ібупрофен
+              <ul type="circle" class="fields">
+                <li>Вид: протизапальне</li>
+                <li>Виробник: Здоров'я-Харків</li>
+                <li>Термін придатності: до 05.2028</li>
+                <li>Постачальник: ТОВ «ФармОпт»</li>
+                <li>Ціна: 80 грн</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+
+        <li compact class="category" id="cat-vitamins" style="color: #1b5e20;">
+          Вітаміни
+          <ul type="square" class="brands">
+            <li class="product">Вітамін C
+              <ul type="circle" class="fields">
+                <li>Вид: вітаміни</li>
+                <li>Виробник: ВітаЛаб</li>
+                <li>Термін придатності: до 03.2027</li>
+                <li>Постачальник: ТОВ «МедТранс»</li>
+                <li>Ціна: 60 грн</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+
+        <li compact class="category" id="cat-bandage" style="color: #1b5e20;">
+          Перев'язувальні матеріали
+          <ul type="square" class="brands">
+            <li class="product">Бинт стерильний
+              <ul type="circle" class="fields">
+                <li>Вид: перев'язувальні матеріали</li>
+                <li>Виробник: МедТекстиль</li>
+                <li>Термін придатності: до 01.2030</li>
+                <li>Постачальник: ТОВ «ФармОпт»</li>
+                <li>Ціна: 25 грн</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <!-- ===== 2. Маркований список (ul type="circle") ===== -->
+    <div class="card" id="services">
+      <h2>Послуги аптеки</h2>
+
+      <!-- ul: type="circle", value (варіант 19). Маркер замінено картинкою через CSS -->
+      <ul type="circle" value="services" class="services">
+        <li>Консультація фармацевта</li>
+        <li>Вимірювання тиску</li>
+        <li>Замовлення ліків онлайн</li>
+        <li>Доставка по Чернівцях</li>
+        <li>Знижка 5% для студентів</li>
+      </ul>
+    </div>
+
+    <!-- ===== 3. Нумерований список з лічильником CSS ===== -->
+    <div class="card" id="order">
+      <h2>Як замовити ліки</h2>
+
+      <ol class="steps">
+        <li>Оберіть товар у каталозі.</li>
+        <li>Заповніть форму на сторінці <a href="company.html">«Про аптеку»</a>.</li>
+        <li>Дочекайтесь дзвінка фармацевта.</li>
+        <li>Заберіть замовлення в аптеці або отримайте доставку.</li>
+      </ol>
+    </div>
+
+    <!-- ===== 4. Список визначень (dl) ===== -->
+    <div class="card" id="dictionary">
+      <h2>Словник термінів</h2>
+
+      <!-- dl: style, class (варіант 19) -->
+      <dl style="margin-left: 10px;" class="terms">
+        <dt>Рецепт</dt>
+        <!-- dd: title, class, id (варіант 19) -->
+        <dd title="Що таке рецепт" class="definition" id="def-recipe">
+          Письмове призначення лікаря, за яким аптека продає ліки.
+        </dd>
+
+        <dt>Генерик</dt>
+        <dd title="Що таке генерик" class="definition" id="def-generic">
+          Ліки з такою самою діючою речовиною, як в оригінального препарату, але від іншого виробника.
+        </dd>
+
+        <dt>Термін придатності</dt>
+        <dd title="Що таке термін придатності" class="definition" id="def-expiry">
+          Дата, до якої ліки можна безпечно використовувати.
+        </dd>
+
+        <dt>Постачальник</dt>
+        <dd title="Хто такий постачальник" class="definition" id="def-supplier">
+          Компанія, яка привозить товар від виробника в аптеку.
+        </dd>
+      </dl>
+    </div>
+
+    <p class="to-top"><a href="#top">↑ Нагору</a></p>
+
+  </main>
+
+  <hr>
+
+  <!-- Низ сторінки -->
+  <div class="site-footer">
+    <p style="text-align: center;">
+      <small>&copy; 2026 Аптека «ФармаЛайф». Автор сторінки: Іванійчук Максим.</small>
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>

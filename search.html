@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="Author" content="Іванійчук Максим Іванович">
+  <meta name="Description" content="Пошук інформації в тексті за допомогою регулярних виразів">
+  <meta name="Keywords" content="JavaScript, регулярні вирази, пошук, ФармаЛайф">
+  <meta http-equiv="Content-Script-Type" content="text/javascript">
+  <title>Пошук у тексті «ФармаЛайф»</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <script src="script.js"></script>
+</head>
+<body>
+
+<!-- Рівень 1: обгортка всієї сторінки -->
+<div id="wrapper">
+
+  <!-- Рівень 2: шапка з меню -->
+  <div class="site-header">
+    <img src="images/logo.svg" alt="Хрестик аптеки" class="logo-mini" width="300" height="100">
+    <ul class="menu">
+      <li><a href="index.html">Про автора</a></li>
+      <li><a href="company.html">Про аптеку</a></li>
+      <li><a href="news.html">Новини</a></li>
+      <li><a href="lists.html">Асортимент</a></li>
+      <li><a href="menu.html">Меню</a></li>
+      <li><a href="js-tasks.html">JavaScript</a></li>
+      <li><a href="search.html">Пошук</a></li>
+      <li><a href="canvas.html">Графіка</a></li>
+      <li><a href="media.html">Медіа</a></li>
+    </ul>
+  </div>
+
+  <main id="search-main" class="content">
+
+    <h1 align="center" id="top">Пошук інформації в тексті</h1>
+
+    <!-- ===== ЗАВДАННЯ 5 ===== -->
+    <div class="card">
+      <h2>Завдання 5. Регулярні вирази</h2>
+      <p>
+        Введіть текст і натисніть «Пошук інформації». Сценарій знайде кількість слів,
+        слова з потрібною першою та останньою буквою, цифри та цілі числа.
+      </p>
+
+      <form name="search-form" id="search-form" action="#">
+        <p><label for="search-text">Вхідний текст:</label></p>
+        <textarea id="search-text" rows="6" cols="80" placeholder="Введіть або вставте текст..."></textarea>
+
+        <p>
+          <label>Слова, що починаються і закінчуються на:
+            <select id="letters">
+              <option value="р-а">р … а (5.2.1)</option>
+              <option value="е-а">е … а (5.2.2)</option>
+              <option value="г-і">г … і (5.2.3)</option>
+              <option value="к-о">к … о (5.2.4)</option>
+              <option value="п-я">п … я (5.2.5)</option>
+              <option value="ш-а">ш … а (5.2.6)</option>
+            </select>
+          </label>
+        </p>
+
+        <p>
+          <button type="button" onclick="searchInfo()">Пошук інформації</button>
+          <button type="button" onclick="fillExample()">Вставити приклад тексту</button>
+        </p>
+
+        <p><label for="search-result">Результат:</label></p>
+        <textarea id="search-result" rows="12" cols="80" readonly></textarea>
+      </form>
+    </div>
+
+    <p class="to-top"><a href="#top">↑ Нагору</a></p>
+
+  </main>
+
+  <hr>
+
+  <div class="site-footer">
+    <p style="text-align: center;">
+      <small>&copy; 2026 Аптека «ФармаЛайф». Автор сторінки: Іванійчук Максим.</small>
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="Author" content="Іванійчук Максим Іванович">
+  <meta name="Description" content="Загальна інформація про аптеку ФармаЛайф">
+  <meta name="Keywords" content="аптека, ліки, ФармаЛайф">
+  <title>Про аптеку «ФармаЛайф»</title>
+  <!-- Підключаємо файл зі стилями (ЛР2) -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <script src="script.js"></script>
+</head>
+<body>
+
+<!-- Рівень 1: обгортка всієї сторінки -->
+<div id="wrapper">
+
+  <!-- Рівень 2: шапка -->
+  <div class="site-header">
+    <img src="images/logo.svg" alt="Хрестик аптеки" class="logo-mini" width="300" height="100">
+    <ul class="menu">
+      <li><a href="index.html">Про автора</a></li>
+      <li><a href="company.html">Про аптеку</a></li>
+      <li><a href="news.html">Новини</a></li>
+      <li><a href="lists.html">Асортимент</a></li>
+      <li><a href="menu.html">Меню</a></li>
+      <li><a href="js-tasks.html">JavaScript</a></li>
+      <li><a href="search.html">Пошук</a></li>
+      <li><a href="canvas.html">Графіка</a></li>
+      <li><a href="media.html">Медіа</a></li>
+    </ul>
+  </div>
+
+  <!-- Рівень 2: основний вміст -->
+  <div class="content">
+
+    <h1 align="center">Аптека «ФармаЛайф»</h1>
+
+    <!-- Рівень 3: блок «Про нас» -->
+    <div class="card about">
+      <!-- логотип (float: left - текст обтікає справа) -->
+      <img src="images/logo.svg" alt="Логотип аптеки ФармаЛайф" class="about-logo"
+           height="100" border="2" hspace="20" vspace="10">
+
+      <h2>Про нас</h2>
+
+      <p>
+        Аптека «ФармаЛайф» — це віртуальна мережа аптек, яка працює з 2020 року.
+        Наша компанія — це
+        <abbr class="abbr" lang="uk" title="Товариство з обмеженою відповідальністю">ТОВ</abbr>,
+        яке працює за ліцензією
+        <abbr class="abbr" lang="uk" title="Міністерство охорони здоров'я">МОЗ</abbr> України.
+      </p>
+
+      <p>
+        <dfn class="term" lang="uk">Аптека</dfn> — це заклад охорони здоров'я,
+        який продає ліки, вітаміни та інші медичні товари.
+      </p>
+
+      <p>
+        Наш головний принцип — <em lang="uk" class="important">якість і безпека для кожного клієнта</em>.
+        Усі ліки ми зберігаємо за правилами з книги
+        <cite dir="ltr" style="color: darkgreen;">Державна Фармакопея України</cite>.
+      </p>
+    </div>
+
+    <!-- Рівень 3: цитата директора -->
+    <div class="card">
+      <h2>Слова нашого директора</h2>
+
+      <blockquote style="color: navy; font-style: italic;" dir="ltr" id="director-quote">
+        Здоров'я — це найцінніше, що є в людини.
+        Наша робота — допомагати людям бути здоровими.
+      </blockquote>
+    </div>
+
+    <!-- Рівень 3: таблиця товарів -->
+    <div class="card">
+      <h2>Наші товари</h2>
+
+      <!-- Рівень 4: блок, який прокручується, якщо таблиця не влазить -->
+      <div class="table-box">
+        <table border="1" cellpadding="5" class="goods">
+          <caption>Таблиця 1. Товари аптеки (варіант 19)</caption>
+          <colgroup class="main-cols">
+            <col>
+            <col>
+          </colgroup>
+          <colgroup class="other-cols">
+            <col>
+            <col>
+            <col>
+            <col>
+          </colgroup>
+          <tr>
+            <th>Вид</th>
+            <th>Марка</th>
+            <th>Виробник</th>
+            <th>Термін придатності</th>
+            <th>Постачальник</th>
+            <th>Ціна, грн</th>
+          </tr>
+          <tr>
+            <td>Знеболювальне</td>
+            <td>Парацетамол</td>
+            <td>Фарма-Київ</td>
+            <td>до 12.2028</td>
+            <td>ТОВ «МедТранс»</td>
+            <td class="price">35</td>
+          </tr>
+          <tr>
+            <td>Протизапальне</td>
+            <td>Ібупрофен</td>
+            <td>Здоров'я-Харків</td>
+            <td>до 05.2028</td>
+            <td>ТОВ «ФармОпт»</td>
+            <td class="price">80</td>
+          </tr>
+          <tr>
+            <td>Вітаміни</td>
+            <td>Вітамін C</td>
+            <td>ВітаЛаб</td>
+            <td>до 03.2027</td>
+            <td>ТОВ «МедТранс»</td>
+            <td class="price">60</td>
+          </tr>
+          <tr>
+            <td>Перев'язувальні матеріали</td>
+            <td>Бинт стерильний</td>
+            <td>МедТекстиль</td>
+            <td>до 01.2030</td>
+            <td>ТОВ «ФармОпт»</td>
+            <td class="price">25</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- Рівень 3: форма замовлення (для :checked, :disabled, :invalid) -->
+    <div class="card">
+      <h2>Замовити ліки</h2>
+
+      <form class="order-form" action="#">
+        <!-- Рівень 4: рядки форми -->
+        <div class="field">
+          <label>Ваше ім'я: <input type="text" name="name" required></label>
+          <span class="hint">Обов'язкове поле</span>
+        </div>
+
+        <div class="field">
+          <label>E-mail: <input type="email" name="email" placeholder="name@gmail.com"></label>
+        </div>
+
+        <div class="field">
+          <label>Марка ліків: <input type="text" name="brand" value="Парацетамол"></label>
+        </div>
+
+        <div class="field">
+          <label>Кількість (1–10): <input type="number" name="count" min="1" max="10" value="1"></label>
+        </div>
+
+        <div class="field">
+          <input type="checkbox" name="recipe" id="recipe" checked>
+          <label for="recipe">Маю рецепт від лікаря</label>
+        </div>
+
+        <div class="field">
+          <label>Аптека: <input type="text" name="shop" value="вул. Головна, 100" disabled></label>
+        </div>
+
+        <div class="field">
+          <button type="submit">Замовити</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Рівень 3: графік роботи -->
+    <div class="card">
+      <h2>Графік роботи</h2>
+
+<pre lang="uk" class="schedule">
+Понеділок - П'ятниця     08:00 - 21:00
+Субота                   09:00 - 20:00
+Неділя                   10:00 - 18:00
+</pre>
+    </div>
+
+    <!-- Рівень 3: контакти -->
+    <div class="card">
+      <h2>Контакти</h2>
+
+      <address id="contacts" title="Пишіть або телефонуйте нам">
+        Аптека «ФармаЛайф»<br>
+        м. Чернівці, вул. Головна, 100<br>
+        Телефон: (0372) 00-00-00<br>
+        E-mail: <a href="mailto:info@pharmalife.cv.ua">info@pharmalife.cv.ua</a>
+      </address>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <!-- Рівень 2: низ сторінки -->
+  <div class="site-footer">
+    <p style="text-align: center;">
+      <small>&copy; 2026 Аптека «ФармаЛайф». Автор сторінки: Іванійчук Максим.</small>
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>

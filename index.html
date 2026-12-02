@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="Author" content="Іванійчук Максим Іванович">
+  <meta name="Description" content="Сторінка автора веб-проєкту аптеки ФармаЛайф">
+  <meta name="Keywords" content="автор, студент, HTML, CSS, веб-сторінка">
+  <title>Сторінка автора</title>
+  <!-- Підключаємо файл зі стилями (ЛР2) -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- Мова сценаріїв за замовчуванням (ЛР7) -->
+  <meta http-equiv="Content-Script-Type" content="text/javascript">
+  <!-- Підключаємо файл зі сценаріями JavaScript (ЛР7) -->
+  <script src="script.js"></script>
+</head>
+
+<!-- ЗАВДАННЯ 1: події головного вікна -->
+<body onload="pageLoaded()"
+      onunload="pageUnload()"
+      onbeforeprint="beforePrint()"
+      onafterprint="afterPrint()"
+      onblur="windowBlur()"
+      onfocus="windowFocus()"
+      onresize="windowResize()"
+      onoffline="goOffline()"
+      ononline="goOnline()"
+      onpageshow="pageShow()"
+      onpagehide="pageHide()"
+      onhashchange="hashChanged()"
+      onpopstate="historyChanged()"
+      onstorage="storageChanged()"
+      onmessage="messageReceived(event)"
+      onerror="pageError()">
+
+<!-- Рівень 1: обгортка всієї сторінки -->
+<div id="wrapper">
+
+  <!-- Рівень 2: шапка -->
+  <div class="site-header">
+    <!-- маленький логотип, обрізаний через clip -->
+    <img src="images/logo.svg" alt="Хрестик аптеки" class="logo-mini" width="300" height="100">
+
+    <!-- Меню сайту -->
+    <ul class="menu">
+      <li><a href="index.html">Про автора</a></li>
+      <li><a href="company.html">Про аптеку</a></li>
+      <li><a href="news.html">Новини</a></li>
+      <li><a href="lists.html">Асортимент</a></li>
+      <li><a href="menu.html">Меню</a></li>
+      <li><a href="js-tasks.html">JavaScript</a></li>
+      <li><a href="search.html">Пошук</a></li>
+      <li><a href="canvas.html">Графіка</a></li>
+      <li><a href="media.html">Медіа</a></li>
+    </ul>
+  </div>
+
+  <!-- Рівень 2: основний вміст -->
+  <div class="content">
+
+    <!-- Рівень 3: блок привітання -->
+    <div class="card">
+      <h4 title="Це головний заголовок сторінки" align="center" id="main-title" onclick="headingClick(this)" ondblclick="headingDblClick(this)" onmouseover="headingOver(this)" onmouseout="headingOut(this)" onmousedown="headingDown(this)" onmouseup="headingUp(this)">
+        Сторінка автора веб-проєкту
+      </h4>
+
+      <h5 align="center" style="color: green;" title="Привітання" onclick="headingClick(this)" ondblclick="headingDblClick(this)" onmouseover="headingOver(this)" onmouseout="headingOut(this)" onmousedown="headingDown(this)" onmouseup="headingUp(this)">
+        Ласкаво просимо на мою домашню сторінку!
+      </h5>
+
+      <p dir="ltr" class="text intro" style="text-indent: 30px;">
+        Привіт! Мене звати <big style="color: blue;" dir="ltr" ondblclick="headingDblClick(this)">Максим</big>.
+        Я студент спеціальності «Компʼютерні науки».
+        Цей сайт я створив для віртуальної аптеки <b onclick="headingClick(this)" onmouseover="headingOver(this)" onmouseout="headingOut(this)">«ФармаЛайф»</b>.
+        Тут ви можете дізнатися про мене, про аптеку та прочитати новини.
+      </p>
+    </div>
+
+    <hr width="60%" size="2" align="left">
+
+    <!-- Рівень 3: блок про себе -->
+    <div class="card">
+      <h5 align="left" style="color: darkblue;" title="Розділ про мене" onclick="headingClick(this)" ondblclick="headingDblClick(this)" onmouseover="headingOver(this)" onmouseout="headingOut(this)" onmousedown="headingDown(this)" onmouseup="headingUp(this)">Про себе</h5>
+
+      <p dir="ltr" class="text" style="text-align: justify;">
+        Мені 19 років, я живу в Україні. Я цікавлюсь IT.
+      </p>
+
+      <p dir="ltr" class="text" style="color: gray;">
+        Колись я мріяв <strike lang="uk" id="old-dream" class="old">стати футболістом</strike>,
+        але зараз моя мета — <big style="font-weight: bold;" dir="ltr">стати IT-спеціалістом</big>.
+      </p>
+    </div>
+
+    <!-- Рівень 3: блок хобі -->
+    <div class="card" id="hobby">
+      <h6 align="left" style="color: brown;" title="Чим я займаюсь у вільний час" onclick="headingClick(this)" ondblclick="headingDblClick(this)" onmouseover="headingOver(this)" onmouseout="headingOut(this)" onmousedown="headingDown(this)" onmouseup="headingUp(this)">Мої хобі</h6>
+
+      <!-- Рівень 4: список хобі -->
+      <div class="hobby-list">
+        <div class="hobby">Спорт</div>
+        <div class="hobby">Шахи</div>
+        <div class="hobby">Відеоігри</div>
+        <div class="hobby">Подорожі</div>
+      </div>
+    </div>
+
+    <!-- ===== ЛР7: інтерактивні елементи ===== -->
+
+    <!-- Рівень 3: підказка про події -->
+    <div class="card js-card">
+      <h5 align="left" style="color: darkgreen;" title="Події JavaScript" onclick="headingClick(this)" ondblclick="headingDblClick(this)" onmouseover="headingOver(this)" onmouseout="headingOut(this)" onmousedown="headingDown(this)" onmouseup="headingUp(this)">Спробуйте події JavaScript</h5>
+      <p>
+        <i onclick="headingClick(this)" onmouseover="headingOver(this)" onmouseout="headingOut(this)">
+          Клацніть, двічі клацніть або наведіть мишку на будь-який заголовок цієї сторінки.</i>
+        Повідомлення з'являються в журналі подій справа внизу та в консолі (F12).
+      </p>
+      <p>
+        <button type="button" onclick="sendTestMessage()">Надіслати повідомлення (onmessage)</button>
+        <button type="button" onclick="location.hash = 'hobby'">Змінити #адресу (onhashchange)</button>
+        <button type="button" onclick="window.print()">Друк (onbeforeprint / onafterprint)</button>
+      </p>
+    </div>
+
+    <!-- Рівень 3: рух миші та колесо -->
+    <div class="card">
+      <h6 align="left" style="color: brown;" title="Рух мишки" onclick="headingClick(this)" ondblclick="headingDblClick(this)" onmouseover="headingOver(this)" onmouseout="headingOut(this)" onmousedown="headingDown(this)" onmouseup="headingUp(this)">Рух миші, колесо та прокручування</h6>
+
+      <div class="mouse-area" onmousemove="textMouseMove(event)" onwheel="wheelUsed(event)">
+        Поводіть мишкою або покрутіть колесо в цьому блоці
+        <p id="mouse-coords">onmousemove: X = 0, Y = 0</p>
+      </div>
+
+      <div class="scroll-box" onscroll="boxScrolled(this)">
+        <p><b>Прокрутіть цей блок.</b></p>
+        <p>Аптека «ФармаЛайф» працює щодня з 08:00 до 21:00.</p>
+        <p>Консультація фармацевта – безкоштовно.</p>
+        <p>Знижка 5% для студентів.</p>
+        <p>Доставка по Чернівцях.</p>
+        <p>Оплата карткою або готівкою.</p>
+        <p>Замовлення ліків онлайн.</p>
+      </div>
+      <p id="scroll-info">onscroll: прокручено на 0px</p>
+    </div>
+
+    <!-- Рівень 3: перетягування -->
+    <div class="card">
+      <h6 align="left" style="color: brown;" title="Перетягування" onclick="headingClick(this)" ondblclick="headingDblClick(this)" onmouseover="headingOver(this)" onmouseout="headingOut(this)" onmousedown="headingDown(this)" onmouseup="headingUp(this)">Перетягніть товар у кошик</h6>
+
+      <div class="drag-items">
+        <b id="item-1" class="drag-item" draggable="true"
+           ondragstart="dragStart(event)" ondrag="dragging(event)" ondragend="dragEnd(event)">Парацетамол</b>
+        <b id="item-2" class="drag-item" draggable="true"
+           ondragstart="dragStart(event)" ondrag="dragging(event)" ondragend="dragEnd(event)">Вітамін C</b>
+        <b id="item-3" class="drag-item" draggable="true"
+           ondragstart="dragStart(event)" ondrag="dragging(event)" ondragend="dragEnd(event)">Бинт</b>
+      </div>
+
+      <div id="drop-zone" class="drop-zone"
+           ondragenter="dragEnter(event)" ondragover="dragOver(event)"
+           ondragleave="dragLeave(event)" ondrop="dropItem(event)">
+        Кошик: перетягніть сюди товар
+      </div>
+    </div>
+
+    <!-- Рівень 3: ЗАВДАННЯ 4 - події миші для малюнків -->
+    <div class="card" id="gallery">
+      <h6 align="left" style="color: brown;" title="Малюнки" onclick="headingClick(this)" ondblclick="headingDblClick(this)" onmouseover="headingOver(this)" onmouseout="headingOut(this)" onmousedown="headingDown(this)" onmouseup="headingUp(this)">Малюнки з подіями миші</h6>
+      <p>Наведіть мишку, клацніть або двічі клацніть на малюнок.</p>
+
+      <div class="gallery">
+        <img src="images/logo.svg" data-normal="images/logo.svg" data-hover="images/logo-hover.svg"
+             alt="Логотип аптеки" width="150"
+             onmouseover="imageOver(this)" onmouseout="imageOut(this)"
+             onmousedown="imageDown(this)" onmouseup="imageUp(this)"
+             onclick="imageClick(this)" ondblclick="imageDblClick(this)">
+
+        <img src="images/favicon.svg" data-normal="images/favicon.svg" data-hover="images/favicon-hover.svg"
+             alt="Іконка аптеки" width="150"
+             onmouseover="imageOver(this)" onmouseout="imageOut(this)"
+             onmousedown="imageDown(this)" onmouseup="imageUp(this)"
+             onclick="imageClick(this)" ondblclick="imageDblClick(this)">
+      </div>
+    </div>
+
+    <hr width="60%" size="2" align="left">
+
+    <!-- Рівень 3: контакти -->
+    <div class="card">
+      <h6 align="center" style="color: black;" title="Як зі мною зв'язатися" onclick="headingClick(this)" ondblclick="headingDblClick(this)" onmouseover="headingOver(this)" onmouseout="headingOut(this)" onmousedown="headingDown(this)" onmouseup="headingUp(this)">Контакти</h6>
+
+      <p dir="ltr" class="text" style="text-align: center;">
+        E-mail: <a href="mailto:ivaniichuk.maksym@chnu.edu.ua">ivaniichuk.maksym@chnu.edu.ua</a>
+        <br clear="all" style="clear: both;" title="Новий рядок">
+        GitHub: <a href="https://github.com/Maks-chnu">мій профіль</a>
+      </p>
+    </div>
+
+  </div>
+
+  <hr width="100%" size="1" align="center">
+
+  <!-- Рівень 2: низ сторінки -->
+  <div class="site-footer">
+    <p dir="ltr" class="footer" style="text-align: center;">
+      <small style="color: gray;" dir="ltr">&copy; 2026 Іванійчук Максим Іванович. Лабораторні роботи №1–9, варіант 19.</small>
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>

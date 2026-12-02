@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="Author" lang="uk" content="Іванійчук Максим Іванович">
+  <meta http-equiv="Content-Script-Type" content="text/javascript">
+  <meta name="Description" content="Бібліотека аудіо- та відеоресурсів аптеки ФармаЛайф">
+  <meta name="Keywords" content="аудіо, відео, медіа, бібліотека, ФармаЛайф">
+  <title>Медіабібліотека «ФармаЛайф»</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <script src="script.js"></script>
+  <!-- Сценарій медіабібліотеки (ЛР9) -->
+  <script src="media.js"></script>
+</head>
+<body>
+
+<!-- Рівень 1: обгортка всієї сторінки -->
+<div id="wrapper">
+
+  <!-- Рівень 2: шапка з меню -->
+  <div class="site-header">
+    <img src="images/logo.svg" alt="Хрестик аптеки" class="logo-mini" width="300" height="100">
+    <ul class="menu">
+      <li><a href="index.html">Про автора</a></li>
+      <li><a href="company.html">Про аптеку</a></li>
+      <li><a href="news.html">Новини</a></li>
+      <li><a href="lists.html">Асортимент</a></li>
+      <li><a href="menu.html">Меню</a></li>
+      <li><a href="js-tasks.html">JavaScript</a></li>
+      <li><a href="search.html">Пошук</a></li>
+      <li><a href="canvas.html">Графіка</a></li>
+      <li><a href="media.html">Медіа</a></li>
+    </ul>
+  </div>
+
+  <main id="media-main" class="content">
+
+    <h1 align="center" id="top">Медіабібліотека аптеки</h1>
+
+    <!-- ===== Меню бібліотеки на тегах форм ===== -->
+    <div class="card">
+      <h2>Меню бібліотеки</h2>
+
+      <form name="media-menu" id="media-menu" action="#">
+
+        <fieldset>
+          <legend>Аудіо</legend>
+          <label for="issel">Оберіть трек:</label>
+          <select id="issel" onchange="set_arec()">
+            <option value="melody1" selected>Спокійна мелодія</option>
+            <option value="melody2">Ранок в аптеці</option>
+            <option value="timer">Сигнал «Час приймати ліки»</option>
+          </select>
+        </fieldset>
+
+        <fieldset>
+          <legend>Відео</legend>
+          <label for="is_v_sel">Оберіть відео:</label>
+          <select id="is_v_sel" onchange="set_vrec()">
+            <option value="advert" selected>Реклама «ФармаЛайф»</option>
+            <option value="health">Хвилинка здоров'я</option>
+          </select>
+        </fieldset>
+
+        <fieldset>
+          <legend>Керування</legend>
+
+          <p>
+            Керувати:
+            <label><input type="radio" name="media-type" id="type-audio" value="audio" checked> аудіо</label>
+            <label><input type="radio" name="media-type" id="type-video" value="video"> відео</label>
+          </p>
+
+          <p>
+            <input type="button" value="▶ Відтворити" onclick="playMedia()">
+            <input type="button" value="❚❚ Пауза" onclick="pauseMedia()">
+            <input type="button" value="■ Стоп" onclick="stopMedia()">
+          </p>
+
+          <p>
+            <label for="volume">Гучність:</label>
+            <input type="range" id="volume" min="0" max="100" value="80" oninput="setVolume()">
+            <span id="volume-value">80%</span>
+          </p>
+
+          <p>
+            <label><input type="checkbox" id="loop" onchange="setLoop()"> Повторювати</label>
+            <label><input type="checkbox" id="muted" onchange="setMuted()"> Без звуку</label>
+
+            <label for="speed">Швидкість:</label>
+            <select id="speed" onchange="setSpeed()">
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+          </p>
+        </fieldset>
+
+      </form>
+    </div>
+
+    <!-- ===== Аудіо ===== -->
+    <div class="card">
+      <h2>Аудіо</h2>
+
+      <figure>
+        <audio id="mypl" controls preload="metadata">
+          <source src="media/audio/melody1.mp3" type="audio/mpeg">
+          <source src="media/audio/melody1.ogg" type="audio/ogg">
+          Аудіотег не підтримується вашим браузером.
+          <a href="media/audio/melody1.mp3">Завантажити музику</a>.
+        </audio>
+        <figcaption id="audio-caption">Зараз грає: Спокійна мелодія</figcaption>
+      </figure>
+    </div>
+
+    <!-- ===== Відео ===== -->
+    <div class="card">
+      <h2>Відео</h2>
+
+      <figure>
+        <video id="myVideo1" tabindex="0" controls width="640" poster="media/video/advert.jpg" preload="metadata">
+          <source src="media/video/advert.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
+          <source src="media/video/advert.webm" type='video/webm; codecs="vp8, vorbis"'>
+          Тег video не підтримується вашим браузером.
+          <a href="media/video/advert.mp4">Завантажити відео</a>.
+        </video>
+        <figcaption id="video-caption">Відео: Реклама «ФармаЛайф»</figcaption>
+      </figure>
+
+      <h3>Перевірка підтримки відео</h3>
+      <p><button type="button" onclick="checkVideo()">Перевірка</button></p>
+      <div id="checkVideoResult">Натисніть «Перевірка»</div>
+    </div>
+
+    <!-- ===== Вбудовані об'єкти: embed, object, param, noembed ===== -->
+    <div class="card">
+      <h2>Вбудовані об'єкти</h2>
+
+      <div class="embed-row">
+        <figure>
+          <!-- embed: зовнішній вбудований об'єкт -->
+          <embed src="images/logo.svg" type="image/svg+xml" width="300" height="100" title="Логотип через embed">
+          <noembed>Ваш браузер не підтримує вбудовані об'єкти.</noembed>
+          <figcaption>Логотип через &lt;embed&gt;</figcaption>
+        </figure>
+
+        <figure>
+          <!-- object + param: вбудований об'єкт з параметрами -->
+          <object data="images/favicon.svg" type="image/svg+xml" width="100" height="100">
+            <param name="autoplay" value="false">
+            <param name="quality" value="high">
+            Об'єкт не підтримується браузером.
+          </object>
+          <figcaption>Іконка через &lt;object&gt; і &lt;param&gt;</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- ===== iframe: сторінка з ЛР8 всередині цієї сторінки ===== -->
+    <div class="card">
+      <h2>Вбудована сторінка (iframe)</h2>
+
+      <figure>
+        <iframe src="canvas.html" title="Растрова графіка з ЛР8" width="100%" height="520"></iframe>
+        <figcaption>Сторінка «Графіка» з лабораторної роботи №8 у фреймі</figcaption>
+      </figure>
+    </div>
+
+    <p class="to-top"><a href="#top">↑ Нагору</a></p>
+
+  </main>
+
+  <hr>
+
+  <div class="site-footer">
+    <p style="text-align: center;">
+      <small>&copy; 2026 Аптека «ФармаЛайф». Автор сторінки: Іванійчук Максим.</small>
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>

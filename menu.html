@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="Author" content="Іванійчук Максим Іванович">
+  <meta name="Description" content="Меню сайту аптеки ФармаЛайф">
+  <meta name="Keywords" content="меню, навігація, аптека, ФармаЛайф">
+  <title>Меню сайту «ФармаЛайф»</title>
+
+  <!-- link: id, class, sizes, media (варіант 19) -->
+  <link id="main-style" class="css-file" rel="stylesheet" href="style.css" media="screen">
+  <link id="site-icon" class="icon" rel="icon" href="images/favicon.svg" type="image/svg+xml" sizes="32x32" media="all">
+  <script src="script.js"></script>
+</head>
+<body>
+
+<!-- Рівень 1: обгортка всієї сторінки -->
+<div id="wrapper">
+
+  <!-- Рівень 2: шапка з меню -->
+  <div class="site-header">
+    <img src="images/logo.svg" alt="Хрестик аптеки" class="logo-mini" width="300" height="100">
+    <ul class="menu">
+      <li><a href="index.html">Про автора</a></li>
+      <li><a href="company.html">Про аптеку</a></li>
+      <li><a href="news.html">Новини</a></li>
+      <li><a href="lists.html">Асортимент</a></li>
+      <li><a href="menu.html">Меню</a></li>
+      <li><a href="js-tasks.html">JavaScript</a></li>
+      <li><a href="search.html">Пошук</a></li>
+      <li><a href="canvas.html">Графіка</a></li>
+      <li><a href="media.html">Медіа</a></li>
+    </ul>
+  </div>
+
+  <!-- Рядок, що біжить: id, scrollamount, width, bgcolor, lang (варіант 19) -->
+  <marquee id="menu-line" scrollamount="3" width="100%" bgcolor="#e8f5e9" lang="uk">
+    Оберіть розділ сайту в меню нижче
+  </marquee>
+
+  <!-- Основний вміст: main з id та class -->
+  <main id="menu-main" class="content">
+
+    <h1 align="center" id="top">Меню сайту</h1>
+
+    <!-- Внутрішні посилання на розділи цієї ж сторінки -->
+    <div class="card">
+      <h2>Зміст цієї сторінки</h2>
+      <ul class="page-toc">
+        <li><a href="#pages">Сторінки сайту</a></li>
+        <li><a href="#sections">Розділи сторінки «Асортимент»</a></li>
+        <li><a href="#actions">Швидкі дії</a></li>
+      </ul>
+    </div>
+
+    <!-- nav: class (варіант 19) -->
+    <nav class="main-nav">
+
+      <!-- Рівень 3: сторінки сайту -->
+      <div class="card" id="pages">
+        <h2>Сторінки сайту</h2>
+
+        <!-- menu: id, label (варіант 19) -->
+        <menu id="site-menu" label="Сторінки сайту" class="nav-list">
+          <!-- a: id, coords, href, type, title, shape (варіант 19) -->
+          <li><a id="link-author" href="index.html" type="text/html" title="Сторінка про автора"
+                 shape="rect" coords="0,0,100,100">Про автора</a></li>
+          <li><a id="link-company" href="company.html" type="text/html" title="Інформація про аптеку"
+                 shape="rect" coords="100,0,200,100">Про аптеку</a></li>
+          <li><a id="link-news" href="news.html" type="text/html" title="Новини аптеки"
+                 shape="rect" coords="200,0,300,100">Новини</a></li>
+          <li><a id="link-lists" href="lists.html" type="text/html" title="Каталог, послуги, словник"
+                 shape="default" coords="0,0,300,100">Асортимент</a></li>
+          <li><a id="link-js" href="js-tasks.html" type="text/html" title="Завдання з JavaScript"
+                 shape="rect" coords="0,0,100,100">JavaScript</a></li>
+          <li><a id="link-search" href="search.html" type="text/html" title="Пошук у тексті"
+                 shape="rect" coords="100,0,200,100">Пошук</a></li>
+          <li><a id="link-canvas" href="canvas.html" type="text/html" title="Растрова графіка на canvas"
+                 shape="rect" coords="200,0,300,100">Графіка</a></li>
+          <li><a id="link-media" href="media.html" type="text/html" title="Бібліотека аудіо та відео"
+                 shape="rect" coords="0,0,300,100">Медіа</a></li>
+        </menu>
+      </div>
+
+      <!-- Рівень 3: посилання на розділи (закладки) іншої сторінки -->
+      <div class="card" id="sections">
+        <h2>Розділи сторінки «Асортимент»</h2>
+
+        <menu id="lists-menu" label="Розділи асортименту" class="nav-list">
+          <li><a id="link-catalog" href="lists.html#catalog" type="text/html" title="Каталог товарів"
+                 shape="rect" coords="0,0,50,50">Каталог товарів</a></li>
+          <li><a id="link-services" href="lists.html#services" type="text/html" title="Послуги аптеки"
+                 shape="rect" coords="50,0,100,50">Послуги аптеки</a></li>
+          <li><a id="link-order" href="lists.html#order" type="text/html" title="Як замовити ліки"
+                 shape="rect" coords="100,0,150,50">Як замовити ліки</a></li>
+          <li><a id="link-dictionary" href="lists.html#dictionary" type="text/html" title="Словник термінів"
+                 shape="rect" coords="150,0,200,50">Словник термінів</a></li>
+        </menu>
+      </div>
+
+      <!-- Рівень 3: швидкі дії (command - застарілий тег) -->
+      <div class="card" id="actions">
+        <h2>Швидкі дії</h2>
+
+        <menu id="quick-menu" label="Швидкі дії" class="commands">
+          <!-- command: style, id, title (варіант 19) -->
+          <li><command id="cmd-top" title="Перейти на початок сторінки" style="font-weight: bold;">
+            <a href="#top">Нагору</a></command></li>
+          <li><command id="cmd-order" title="Відкрити форму замовлення" style="font-weight: bold;">
+            <a href="company.html#contacts">Контакти аптеки</a></command></li>
+          <li><command id="cmd-sale" title="Подивитися знижки" style="font-weight: bold;">
+            <a href="news.html#news2">Знижки</a></command></li>
+        </menu>
+      </div>
+
+    </nav>
+
+    <p class="to-top"><a href="#top">↑ Нагору</a></p>
+
+  </main>
+
+  <hr>
+
+  <div class="site-footer">
+    <p style="text-align: center;">
+      <small>&copy; 2026 Аптека «ФармаЛайф». Автор сторінки: Іванійчук Максим.</small>
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>

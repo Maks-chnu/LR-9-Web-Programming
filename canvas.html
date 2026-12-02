@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="Author" lang="uk" content="Іванійчук Максим Іванович">
+  <meta http-equiv="Content-Script-Type" content="text/javascript">
+  <meta name="Description" content="Сторінка растрової графіки: фігури на полотні canvas">
+  <meta name="Keywords" content="canvas, растрова графіка, JavaScript, ФармаЛайф">
+  <title>Растрова графіка «ФармаЛайф»</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <script src="script.js"></script>
+  <!-- Сценарій для малювання на полотні (ЛР8) -->
+  <script src="canvas.js"></script>
+</head>
+<body>
+
+<!-- Рівень 1: обгортка всієї сторінки -->
+<div id="wrapper">
+
+  <!-- Рівень 2: шапка з меню -->
+  <div class="site-header">
+    <img src="images/logo.svg" alt="Хрестик аптеки" class="logo-mini" width="300" height="100">
+    <ul class="menu">
+      <li><a href="index.html">Про автора</a></li>
+      <li><a href="company.html">Про аптеку</a></li>
+      <li><a href="news.html">Новини</a></li>
+      <li><a href="lists.html">Асортимент</a></li>
+      <li><a href="menu.html">Меню</a></li>
+      <li><a href="js-tasks.html">JavaScript</a></li>
+      <li><a href="search.html">Пошук</a></li>
+      <li><a href="canvas.html">Графіка</a></li>
+      <li><a href="media.html">Медіа</a></li>
+    </ul>
+  </div>
+
+  <main id="canvas-main" class="content">
+
+    <h1 align="center" id="top">Растрова графіка на полотні</h1>
+
+    <div class="card">
+      <h2>Фігури на canvas</h2>
+      <p>
+        На полотні намальовано осі координат, трикутники, коло з градієнтом, прямокутник,
+        еліпс, хрест аптеки та пігулку. Фігури змінюються кнопками, мишею та клавіатурою.
+      </p>
+
+      <!-- Полотно для малювання -->
+      <canvas id="drawingCanvas" width="800" height="500">
+        Браузер не підтримує тег canvas
+      </canvas>
+
+      <p id="canvas-info">Клацніть по полотну або натисніть кнопку</p>
+
+      <!-- Кнопки, які змінюють фігури -->
+      <div class="canvas-buttons">
+        <button type="button" onclick="addFigure()">Додати фігуру</button>
+        <button type="button" onclick="rotateRect()">Повернути прямокутник</button>
+        <button type="button" onclick="scaleTriangle()">Збільшити трикутник</button>
+        <button type="button" id="anim-button" onclick="toggleAnimation()">Запустити анімацію</button>
+        <button type="button" onclick="resetScene()">Скинути</button>
+      </div>
+
+      <h3 onclick="addFigure()" class="clickable-title" title="Клацніть, щоб додати фігуру">Додати фігуру (клік по заголовку)</h3>
+
+      <ul class="canvas-help">
+        <li><b>Клік по полотну</b> – новий ромб з градієнтом у місці кліку</li>
+        <li><b>Стрілки на клавіатурі</b> – переміщення хреста аптеки</li>
+        <li><b>Анімація</b> – пігулка котиться внизу полотна і відбивається від країв</li>
+      </ul>
+    </div>
+
+    <p class="to-top"><a href="#top">↑ Нагору</a></p>
+
+  </main>
+
+  <hr>
+
+  <div class="site-footer">
+    <p style="text-align: center;">
+      <small>&copy; 2026 Аптека «ФармаЛайф». Автор сторінки: Іванійчук Максим.</small>
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>
